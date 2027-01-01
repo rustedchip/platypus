@@ -1,0 +1,72 @@
+/* Thinkervolt handcrafted base (adapted for ticketing app) */
+html,body { height: 100%; }
+body { font-family: "rubik-regular", Arial, Helvetica, sans-serif; background: #EEF0F2; color: #001F54; }
+.content { flex: 1 0 auto; }
+
+.brand-logo{ width:180px; height:40px; }
+.brand-logo-sm{ width:80px; height:15px; }
+
+@font-face { font-family: "bebas-neue"; src: url('../../google-fonts/bebas-neue/bebas-neue-regular.ttf') format("truetype"); font-display: swap; }
+@font-face { font-family: "rubik-regular"; src: url('../../google-fonts/rubik/rubik-regular.ttf') format("truetype"); font-display: swap; }
+@font-face { font-family: "roboto-serif"; src: url('../../google-fonts/roboto-serif/roboto-serif-light.ttf') format("truetype"); font-display: swap; }
+
+.bebas-neue {font-family: "bebas-neue", Arial, Helvetica, sans-serif;}
+.rubik-regular {font-family: "rubik-regular", Arial, Helvetica, sans-serif;}
+.roboto-serif {font-family: "roboto-serif", Arial, Helvetica, sans-serif;}
+
+.bg-dark-blue{background-color:#0A1128 ;}
+.bg-blue{background-color:#001F54 ;}
+.bg-orange{background-color:#FCA311 ;}
+.bg-sky-blue{background-color:#5CC8FF ;}
+.bg-flash-white{background-color:#EEF0F2 ;}
+
+.dark-blue{color:#0A1128 ;}
+.blue{color:#001F54 ;}
+.orange{color:#FCA311 ;}
+.sky-blue{color:#5CC8FF ;}
+.flash-white{color:#EEF0F2 ;}
+
+.btn-comic{
+ box-shadow: 1px 2px 0px #0A1128 !important;
+ position: relative !important;
+ padding-left: 24px !important;
+ padding-right: 24px !important;
+ font-family: rubik-regular;
+ border-radius: .375rem;
+}
+.btn-comic:active{ top: 2px !important; box-shadow: none !important; }
+.btn-dark-blue { background-color: #0A1128; border: solid 1px #0A1128; color: #EEF0F2; }
+.btn-dark-blue:hover { background-color: #FCA311; color: #001F54; }
+.btn-blue { background-color: #001F54; border: solid 1px #001F54; color: #EEF0F2; }
+.btn-blue:hover { background-color: #FCA311; color: #001F54; }
+.btn-orange { background-color: #FCA311; border: solid 1px #001F54; color: #001F54; }
+.btn-orange:hover { background-color: #EEF0F2; color: #001F54; }
+.btn-flash-white { background-color: #EEF0F2; border: solid 1px #001F54; color: #001F54; }
+.btn-flash-white:hover { background-color: #FCA311; color: #001F54; }
+.btn-sky-blue { background-color: #5CC8FF; color: #001F54; border: solid 1px #001F54; }
+.btn-sky-blue:hover { background-color: #EEF0F2; color: #001F54; }
+
+.nav-link { color: #001F54 !important; }
+.nav-link:hover { color: #FCA311 !important; }
+.blue-link { color: #001F54; text-decoration: none; }
+.blue-link:hover { color: #FCA311; text-decoration: underline; }
+.flash-white-link { color: #EEF0F2; text-decoration: none; }
+.flash-white-link:hover { color: #FCA311; text-decoration: underline; }
+
+.tv-card { background:#fff; border:1px solid #d8dde6; border-radius:.5rem; box-shadow: 2px 3px 0 #0A1128; }
+.tv-badge { display:inline-block; padding:.25rem .6rem; border-radius:999px; font-size:.78rem; font-weight:700; border:1px solid #0A1128; }
+.tv-badge-open { background:#e9eef8; color:#001F54; }
+.tv-badge-in_progress { background:#fff3d6; color:#8a5600; border-color:#FCA311; }
+.tv-badge-fixed { background:#e6f6ee; color:#0f6a45; border-color:#198754; }
+
+/* navbar toggler */
+.navbar-toggler:focus, .navbar-toggler:active, .navbar-toggler-icon:focus { outline: none; box-shadow: none; }
+.navbar-toggler span { display: block; background-color: #001F54; height: 3px; width: 25px; margin-top: 5px; margin-bottom: 5px; position: relative; left: 0; opacity: 1; transition: all 0.35s ease-in-out; transform-origin: center left; }
+.navbar-toggler span:nth-child(1) { margin-top: 0.3em; }
+.navbar-toggler:not(.collapsed) span:nth-child(1) { transform: translate(15%, -33%) rotate(45deg); }
+.navbar-toggler:not(.collapsed) span:nth-child(2) { opacity: 0; }
+.navbar-toggler:not(.collapsed) span:nth-child(3) { transform: translate(15%, 33%) rotate(-45deg); }
+.navbar-toggler span:nth-child(1) { transform: translate(0%, 0%) rotate(0deg); }
+.navbar-toggler span:nth-child(2) { opacity: 1; }
+.navbar-toggler span:nth-child(3) { transform: translate(0%, 0%) rotate(0deg); }
+.mobile-menu{ transition: all 0.35s ease-in-out !important; }
