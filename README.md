@@ -11,22 +11,38 @@ Laravel + Livewire app that receives Telegram bot messages, saves every inbound 
 ## Stack
 - Laravel (latest) + Livewire + Breeze (Livewire auth scaffolding)
 - SQLite by default
-- Docker Compose for local runtime (no host PHP/Node required)
+- Docker Compose for local runtime (single container, no host PHP/Node required)
 
-## Run (containers only)
+## Run (development, one container)
 From `/svcs/platypus`:
 
 ```bash
-docker compose build
-docker compose run --rm app composer install
-cp .env.example .env   # if .env not present
-docker compose run --rm app php artisan key:generate
-docker compose run --rm app php artisan migrate
-docker compose run --rm node sh -c "npm install && npm run build"
-docker compose up -d
+cp .env.example .env            # first time only, then set APP_KEY
+docker compose up --build       # builds the image and starts the single `app` container
 ```
 
-App: http://localhost:8080
+App: http://localhost:8080. Code is bind-mounted, so PHP/Blade changes apply immediately.
+Frontend assets are compiled during the image build; after changing CSS/JS, run `docker compose up --build` again.
+
+Generate a key if `APP_KEY` is empty:
+```bash
+docker compose run --rm app php artisan key:generate
+```
+
+## Production (Google Cloud Run)
+The `production` target of the `Dockerfile` is a self-contained image: FrankenPHP serves Laravel on `$PORT` (default 8080), dependencies are installed with `--no-dev`, assets are prebuilt, and config/routes/views are cached at start.
+
+```bash
+docker build --target production -t platypus .
+```
+
+Set these as Cloud Run environment variables or secrets (do not bake `.env` into the image):
+- `APP_KEY` (required), `APP_URL` (your Cloud Run URL)
+- `TELEGRAM_BOT_TOKEN`, `TELEGRAM_WEBHOOK_SECRET`, and the other `TELEGRAM_*` values
+
+Notes:
+- The database is SQLite inside the container (`/app/database/database.sqlite`). Cloud Run's filesystem is ephemeral, so data is lost when an instance restarts. For durable data, switch to Cloud SQL (MySQL/Postgres) by changing the `DB_*` variables, and run the service with `--max-instances=1` while using SQLite.
+- Migrations run automatically at container start (`docker/entrypoint.sh`).
 
 ## Telegram setup (required to receive messages)
 1. Create a bot with `@BotFather` (`/newbot`) and copy the bot token.
