@@ -21,7 +21,7 @@ RUN npm run build
 
 # ---------- Runtime base (FrankenPHP serves Laravel on $PORT) ----------
 FROM dunglas/frankenphp:1-php8.4 AS base
-RUN install-php-extensions pdo_sqlite opcache pcntl bcmath intl zip \
+RUN install-php-extensions pdo_sqlite pdo_mysql opcache pcntl bcmath intl zip \
  && mkdir -p /app
 COPY docker/Caddyfile /etc/frankenphp/Caddyfile
 COPY docker/entrypoint.sh /usr/local/bin/entrypoint.sh
