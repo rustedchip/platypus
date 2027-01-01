@@ -1,7 +1,7 @@
 <div class="max-w-7xl mx-auto py-8 px-4 sm:px-6 lg:px-8">
     <div class="mb-6 flex items-end justify-between gap-4">
         <div>
-            <p class="text-sm font-semibold uppercase tracking-wide" style="color:#FCA311;">Thinkervolt</p>
+            <p class="text-sm font-semibold uppercase tracking-wide" style="color:#FCA311;">{{ config('app.name', 'Platypus Tickets') }}</p>
             <h1 class="text-3xl font-bold" style="color:#0A1128;">Users</h1>
             <p class="mt-1 text-sm" style="color:#4b5b75;">Create and manage app users. Registration is disabled.</p>
         </div>

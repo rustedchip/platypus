@@ -17,7 +17,7 @@ new class extends Component
         <div class="flex justify-between h-20">
             <div class="flex items-center">
                 <a href="{{ route('tickets.index') }}" wire:navigate class="shrink-0 flex items-center">
-                    <img src="{{ asset('thinkervolt/brand/dark-blue.svg') }}" alt="Thinkervolt" class="brand-logo">
+                    <span class="font-black text-2xl uppercase tracking-wide" style="color:#001F54;font-family:'rubik-black',Arial,sans-serif;">{{ config('app.name', 'Platypus Tickets') }}</span>
                 </a>
                 <div class="hidden sm:flex sm:items-center sm:ms-10 space-x-8">
                     <a href="{{ route('tickets.index') }}" wire:navigate
@@ -85,7 +85,7 @@ new class extends Component
         <div class="pt-4 pb-3 border-t" style="border-color:#d8dde6;">
             <div class="px-4">
                 <div class="font-medium text-base" style="color:#001F54;" x-data="{{ json_encode(['name' => auth()->user()->name]) }}" x-text="name" x-on:profile-updated.window="name = $event.detail.name"></div>
-                <div class="font-medium text-sm text-gray-500">{{ auth()->user()->email }}</div>
+                <div class="font-medium text-sm" style="color:#5b6b84;">{{ auth()->user()->email }}</div>
             </div>
             <div class="mt-3 space-y-1 px-4">
                 <x-responsive-nav-link :href="route('profile')" wire:navigate>{{ __('Profile') }}</x-responsive-nav-link>

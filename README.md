@@ -1,4 +1,4 @@
-# Thinkervolt Tickets (Platypus)
+# Platypus
 
 Laravel + Livewire app that receives Telegram bot messages, saves every inbound text message, and creates tech tickets that can be commented on and marked as fixed.
 

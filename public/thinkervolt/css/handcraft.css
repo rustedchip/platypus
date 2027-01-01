@@ -8,6 +8,7 @@ body { font-family: "rubik-regular", Arial, Helvetica, sans-serif; background: #
 
 @font-face { font-family: "bebas-neue"; src: url('../../google-fonts/bebas-neue/bebas-neue-regular.ttf') format("truetype"); font-display: swap; }
 @font-face { font-family: "rubik-regular"; src: url('../../google-fonts/rubik/rubik-regular.ttf') format("truetype"); font-display: swap; }
+@font-face { font-family: "rubik-black"; src: url('../../google-fonts/rubik/Rubik-Black.ttf') format("truetype"); font-display: swap; }
 @font-face { font-family: "roboto-serif"; src: url('../../google-fonts/roboto-serif/roboto-serif-light.ttf') format("truetype"); font-display: swap; }
 
 .bebas-neue {font-family: "bebas-neue", Arial, Helvetica, sans-serif;}
@@ -70,3 +71,9 @@ body { font-family: "rubik-regular", Arial, Helvetica, sans-serif; background: #
 .navbar-toggler span:nth-child(2) { opacity: 1; }
 .navbar-toggler span:nth-child(3) { transform: translate(0%, 0%) rotate(0deg); }
 .mobile-menu{ transition: all 0.35s ease-in-out !important; }
+
+/* ---- profile page text colours ---- */
+.tv-profile .text-gray-900, .tv-profile .text-gray-800 { color:#001F54 !important; }
+.tv-profile .text-gray-700 { color:#001F54 !important; }
+.tv-profile .text-gray-600 { color:#5b6b84 !important; }
+.tv-profile .text-gray-600:hover { color:#001F54 !important; }
