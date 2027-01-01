@@ -77,3 +77,5 @@ body { font-family: "rubik-regular", Arial, Helvetica, sans-serif; background: #
 .tv-profile .text-gray-700 { color:#001F54 !important; }
 .tv-profile .text-gray-600 { color:#5b6b84 !important; }
 .tv-profile .text-gray-600:hover { color:#001F54 !important; }
+
+[x-cloak] { display: none !important; }

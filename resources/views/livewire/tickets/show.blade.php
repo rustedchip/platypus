@@ -110,7 +110,7 @@
                                 @endif
                             </div>
                             @if(!$entry->billing_report_id)
-                                <button wire:click="deleteTimeEntry({{ $entry->id }})" wire:confirm="Delete this time entry?" type="button" class="text-sm underline" style="color:#8a1f1f;">Delete</button>
+                                <x-confirm-action action="deleteTimeEntry({{ $entry->id }})" message="Delete this time entry?" label="Delete" />
                             @endif
                         </div>
                     @empty
@@ -251,7 +251,7 @@
             <div class="tv-card p-6">
                 <h2 class="text-lg font-bold mb-4" style="color:#0A1128;">Danger zone</h2>
                 <p class="text-sm mb-3" style="color:#5b6b84;">Deletes this ticket, its comments, messages, and time entries.</p>
-                <button wire:click="deleteTicket" wire:confirm="Delete this ticket permanently?" type="button" class="btn-comic btn-flash-white w-full py-2 text-sm font-semibold" style="border-color:#8a1f1f;color:#8a1f1f;">Delete ticket</button>
+                <x-confirm-action action="deleteTicket" message="Delete this ticket permanently?" label="Delete ticket" confirmLabel="Delete permanently" class="btn-comic btn-flash-white w-full py-2 text-sm font-semibold" style="border-color:#8a1f1f;color:#8a1f1f;" />
             </div>
 
             <div class="tv-card p-6">

@@ -98,7 +98,7 @@
                                 <td class="px-4 py-4 text-sm text-right font-semibold" style="color:#0A1128;">{{ number_format($row['hours'], 2) }}</td>
                                 <td class="px-4 py-4 text-sm text-right" style="color:#4b5b75;">{{ $row['amount'] > 0 ? number_format($row['amount'], 2) : '—' }}</td>
                                 <td class="px-4 py-4 text-right">
-                                    <button wire:click="markReporterPaid('{{ $row['key'] }}')" wire:confirm="Mark these entries as paid and save a billing report for {{ $row['label'] }}?" type="button" class="btn-comic btn-orange px-4 py-2 text-sm font-semibold">Mark paid</button>
+                                    <x-confirm-action action="markReporterPaid('{{ $row['key'] }}')" message="Mark these entries as paid and save a billing report for {{ $row['label'] }}?" label="Mark paid" confirmLabel="Mark as paid" class="btn-comic btn-orange px-4 py-2 text-sm font-semibold" style="" />
                                 </td>
                             </tr>
                         @empty

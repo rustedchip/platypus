@@ -1,4 +1,4 @@
-<div class="max-w-7xl mx-auto py-8 px-4 sm:px-6 lg:px-8">
+<div class="max-w-7xl mx-auto py-8 px-4 sm:px-6 lg:px-8" x-data="{ confirmingDelete: null }">
     <div class="mb-6 flex items-end justify-between gap-4">
         <div>
             <p class="text-sm font-semibold uppercase tracking-wide" style="color:#FCA311;">{{ config('app.name', 'Platypus Tickets') }}</p>
@@ -67,12 +67,25 @@
                                 <td class="px-4 py-3 text-sm text-right space-x-3">
                                     @if($user->id !== auth()->id())
                                         <button wire:click="toggleAdmin({{ $user->id }})" class="underline" style="color:#001F54;">{{ $user->is_admin ? 'Remove admin' : 'Make admin' }}</button>
-                                        <button wire:click="deleteUser({{ $user->id }})" wire:confirm="Delete this user?" class="underline" style="color:#8a1f1f;">Delete</button>
+                                        <button type="button" @click="confirmingDelete = {{ $user->id }}" class="underline" style="color:#8a1f1f;">Delete</button>
                                     @else
                                         <span class="text-xs" style="color:#6b7a90;">—</span>
                                     @endif
                                 </td>
                             </tr>
+                            @if($user->id !== auth()->id())
+                                <tr x-show="confirmingDelete === {{ $user->id }}" x-cloak>
+                                    <td colspan="4" class="px-4 py-3">
+                                        <div class="rounded-md p-3 text-sm flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3" style="background:#fdecec;border:1px solid #8a1f1f;color:#8a1f1f;">
+                                            <span>Delete <strong>{{ $user->name }}</strong> ({{ $user->email }})? This cannot be undone.</span>
+                                            <div class="flex items-center gap-2">
+                                                <button type="button" @click="confirmingDelete = null" class="btn-comic btn-flash-white px-4 py-1 text-sm font-semibold">Cancel</button>
+                                                <button type="button" wire:click="deleteUser({{ $user->id }})" @click="confirmingDelete = null" class="btn-comic btn-blue px-4 py-1 text-sm font-semibold" style="background:#8a1f1f;border-color:#8a1f1f;">Confirm delete</button>
+                                            </div>
+                                        </div>
+                                    </td>
+                                </tr>
+                            @endif
                         @endforeach
                     </tbody>
                 </table>
