@@ -46,7 +46,7 @@
                                     <span style="color:#5b6b84;">—</span>
                                 @endif
                             </td>
-                            <td class="px-4 py-4 align-top text-sm whitespace-nowrap" style="color:#4b5b75;">{{ $ticket->merged_at?->format('Y-m-d H:i') ?: '—' }}</td>
+                            <td class="px-4 py-4 align-top text-sm whitespace-nowrap" style="color:#4b5b75;">{{ $ticket->merged_at?->timezone(config('app.display_timezone'))->format('M jS, Y g:i A') ?: '—' }}</td>
                             <td class="px-4 py-4 align-top text-right">
                                 <a href="{{ route('tickets.show', $ticket) }}" wire:navigate class="btn-comic btn-flash-white inline-block px-4 py-2 text-sm font-semibold">View</a>
                             </td>

@@ -16,7 +16,7 @@
             <div class="tv-card p-6">
                 <p class="text-sm font-semibold uppercase tracking-wide" style="color:#FCA311;">Ticket #{{ $ticket->id }}</p>
                 <h1 class="text-2xl font-bold mt-1" style="color:#0A1128;">{{ $ticket->subject }}</h1>
-                <p class="mt-2 text-sm" style="color:#5b6b84;">Created {{ $ticket->created_at?->format('Y-m-d H:i:s') }}</p>
+                <p class="mt-2 text-sm" style="color:#5b6b84;">Created {{ $ticket->created_at?->timezone(config('app.display_timezone'))->format('M jS, Y g:i A') }}</p>
                 @if($ticket->mergedInto)
                     <p class="mt-2 text-sm" style="color:#8a5600;">Merged into <a class="underline font-semibold" href="{{ route('tickets.show', $ticket->mergedInto) }}" wire:navigate>Ticket #{{ $ticket->mergedInto->id }}</a>.</p>
                 @endif
@@ -72,7 +72,7 @@
                         <div class="rounded-md p-4" style="background:#f7f9fc; border:1px solid #e3e7ef;">
                             <div class="flex items-center justify-between gap-3 mb-2">
                                 <div class="text-sm font-semibold" style="color:#001F54;">{{ $msg->from_name ?: ($msg->from_username ? '@'.$msg->from_username : 'Reporter') }}</div>
-                                <div class="text-xs" style="color:#6b7a90;">{{ $msg->message_at?->format('Y-m-d H:i:s') ?: $msg->created_at?->format('Y-m-d H:i:s') }}</div>
+                                <div class="text-xs" style="color:#6b7a90;">{{ $msg->message_at?->timezone(config('app.display_timezone'))->format('M jS, Y g:i A') ?: $msg->created_at?->timezone(config('app.display_timezone'))->format('M jS, Y g:i A') }}</div>
                             </div>
                             <div class="text-sm whitespace-pre-wrap" style="color:#0A1128;">{{ $msg->body ?: '['.$msg->type.' message]' }}</div>
                         </div>
@@ -103,7 +103,7 @@
                                         <span class="tv-badge tv-badge-open">unbilled</span>
                                     @endif
                                 </div>
-                                <div class="text-sm mt-1" style="color:#4b5b75;">{{ $entry->worked_at?->format('Y-m-d') }} @if($entry->user) · {{ $entry->user->name }} @endif</div>
+                                <div class="text-sm mt-1" style="color:#4b5b75;">{{ $entry->worked_at?->format('M jS, Y') }} @if($entry->user) · {{ $entry->user->name }} @endif</div>
                                 @if($entry->description)<div class="text-sm mt-1 whitespace-pre-wrap" style="color:#0A1128;">{{ $entry->description }}</div>@endif
                                 @if($entry->billing_report_id)
                                     <div class="text-xs mt-1" style="color:#0f6a45;">Included in billing report #{{ $entry->billing_report_id }}</div>
@@ -153,7 +153,7 @@
                         <div class="rounded-md p-4" style="background:#f7f9fc; border:1px solid #e3e7ef;">
                             <div class="flex items-center justify-between gap-3 mb-2">
                                 <div class="text-sm font-semibold" style="color:#001F54;">{{ $comment->user?->name ?? 'System' }}</div>
-                                <div class="text-xs" style="color:#6b7a90;">{{ $comment->created_at?->format('Y-m-d H:i') }}</div>
+                                <div class="text-xs" style="color:#6b7a90;">{{ $comment->created_at?->timezone(config('app.display_timezone'))->format('M jS, Y g:i A') }}</div>
                             </div>
                             <div class="text-sm whitespace-pre-wrap" style="color:#0A1128;">{{ $comment->body }}</div>
                         </div>
@@ -199,7 +199,7 @@
                 </div>
                 <div class="mt-5 text-sm space-y-2" style="color:#4b5b75;">
                     <div><span class="font-semibold" style="color:#001F54;">Current:</span> {{ str_replace('_',' ',$ticket->status) }}</div>
-                    <div><span class="font-semibold" style="color:#001F54;">Fixed at:</span> {{ $ticket->fixed_at?->format('Y-m-d H:i') ?: '—' }}</div>
+                    <div><span class="font-semibold" style="color:#001F54;">Fixed at:</span> {{ $ticket->fixed_at?->timezone(config('app.display_timezone'))->format('M jS, Y g:i A') ?: '—' }}</div>
                     <div><span class="font-semibold" style="color:#001F54;">Fixed by:</span> {{ $ticket->fixer?->name ?: '—' }}</div>
                 </div>
                 @if($ticket->status !== 'merged')
@@ -260,7 +260,7 @@
                 <dl class="text-sm space-y-2">
                     <div><dt class="font-semibold inline" style="color:#001F54;">Update ID:</dt> <dd class="inline" style="color:#4b5b75;">{{ $msg?->update_id ?? '—' }}</dd></div>
                     <div><dt class="font-semibold inline" style="color:#001F54;">Message ID:</dt> <dd class="inline" style="color:#4b5b75;">{{ $msg?->message_id ?? '—' }}</dd></div>
-                    <div><dt class="font-semibold inline" style="color:#001F54;">Message at:</dt> <dd class="inline" style="color:#4b5b75;">{{ $msg?->message_at?->format('Y-m-d H:i:s') ?: '—' }}</dd></div>
+                    <div><dt class="font-semibold inline" style="color:#001F54;">Message at:</dt> <dd class="inline" style="color:#4b5b75;">{{ $msg?->message_at?->timezone(config('app.display_timezone'))->format('M jS, Y g:i A') ?: '—' }}</dd></div>
                     <div><dt class="font-semibold inline" style="color:#001F54;">Type:</dt> <dd class="inline" style="color:#4b5b75;">{{ $msg?->type ?? '—' }}</dd></div>
                 </dl>
             </div>

@@ -109,7 +109,7 @@
                             <td class="px-3 py-3 text-sm">
                                 <span class="tv-badge {{ $contact->status === 'allowed' ? 'tv-badge-fixed' : ($contact->status === 'blocked' ? '' : 'tv-badge-in_progress') }}" style="{{ $contact->status === 'blocked' ? 'background:#fde8e8;color:#a11a1a;border-color:#e81500;' : '' }}">{{ $contact->status }}</span>
                             </td>
-                            <td class="px-3 py-3 text-sm" style="color:#5b6b84;">{{ $contact->last_seen_at?->format('Y-m-d H:i') ?: '—' }}</td>
+                            <td class="px-3 py-3 text-sm" style="color:#5b6b84;">{{ $contact->last_seen_at?->timezone(config('app.display_timezone'))->format('M jS, Y g:i A') ?: '—' }}</td>
                             <td class="px-3 py-3 text-sm text-right space-x-2">
                                 <button wire:click="approveContact({{ $contact->id }})" class="underline" style="color:#0f6a45;">Allow</button>
                                 <button wire:click="setPendingContact({{ $contact->id }})" class="underline" style="color:#8a5600;">Pending</button>

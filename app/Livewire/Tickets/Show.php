@@ -26,7 +26,7 @@ class Show extends Component
 
     public function mount(Ticket $ticket): void
     {
-        $this->worked_at = now()->toDateString();
+        $this->worked_at = now()->timezone(config('app.display_timezone'))->toDateString();
         $this->loadTicket($ticket);
     }
 

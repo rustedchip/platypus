@@ -32,10 +32,10 @@ class Index extends Component
     public function mount(): void
     {
         if ($this->from === '') {
-            $this->from = now()->startOfMonth()->toDateString();
+            $this->from = now()->timezone(config('app.display_timezone'))->startOfMonth()->toDateString();
         }
         if ($this->to === '') {
-            $this->to = now()->toDateString();
+            $this->to = now()->timezone(config('app.display_timezone'))->toDateString();
         }
     }
 

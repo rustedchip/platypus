@@ -127,7 +127,7 @@
                             @php $meta = $entry->ticket ? (function($t){ $name = trim((string)($t->reporter_name ?? '')); $u = trim((string)($t->reporter_username ?? '')); $cid = trim((string)($t->reporter_chat_id ?? '')); return $name !== '' ? $name : ($u !== '' ? '@'.$u : ($cid !== '' ? 'Chat '.$cid : 'Unknown client')); })($entry->ticket) : 'Unknown client'; @endphp
                             <tr>
                                 <td class="px-4 py-3 text-sm whitespace-nowrap" style="color:#4b5b75;">
-                                    {{ $entry->worked_at?->format('Y-m-d') }}
+                                    {{ $entry->worked_at?->format('M jS, Y') }}
                                     @if($entry->user)<div class="text-xs" style="color:#8a96a8;">{{ $entry->user->name }}</div>@endif
                                 </td>
                                 <td class="px-4 py-3 text-sm">
@@ -175,7 +175,7 @@
                     @forelse($paidReports as $report)
                         <tr>
                             <td class="px-4 py-3 text-sm whitespace-nowrap" style="color:#4b5b75;">
-                                {{ $report->paid_at?->format('Y-m-d H:i') ?: $report->created_at?->format('Y-m-d H:i') }}
+                                {{ $report->paid_at?->timezone(config('app.display_timezone'))->format('M jS, Y g:i A') ?: $report->created_at?->timezone(config('app.display_timezone'))->format('M jS, Y g:i A') }}
                                 @if($report->creator)<div class="text-xs" style="color:#8a96a8;">by {{ $report->creator->name }}</div>@endif
                             </td>
                             <td class="px-4 py-3 text-sm">
@@ -183,7 +183,7 @@
                                 <div class="text-xs mt-1" style="color:#6b7a90;">{{ $report->reporter_chat_id ? 'Chat '.$report->reporter_chat_id : '' }} {{ $report->reporter_username ? '@'.$report->reporter_username : '' }}</div>
                             </td>
                             <td class="px-4 py-3 text-sm whitespace-nowrap" style="color:#4b5b75;">
-                                {{ $report->period_from?->format('Y-m-d') ?: '—' }} to {{ $report->period_to?->format('Y-m-d') ?: '—' }}
+                                {{ $report->period_from?->format('M jS, Y') ?: '—' }} to {{ $report->period_to?->format('M jS, Y') ?: '—' }}
                             </td>
                             <td class="px-4 py-3 text-sm text-right font-semibold" style="color:#0A1128;">{{ number_format((float) $report->total_hours, 2) }}</td>
                             <td class="px-4 py-3 text-sm text-right" style="color:#4b5b75;">{{ (float) $report->total_amount > 0 ? number_format((float) $report->total_amount, 2) : '—' }}</td>
